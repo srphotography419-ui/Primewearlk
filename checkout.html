@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout & Order Summary | PrimeWear LK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-stonebg text-obsidian min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-copper">Fast Sri Lanka Checkout</span>
+        <h1 class="mt-1 font-display font-bold text-3xl text-obsidian">Complete Your Order</h1>
+      </div>
+      <a href="shop.html" class="text-xs font-semibold text-obsidian hover:text-copper">← Continue Shopping</a>
+    </div>
+
+    <div id="checkout-empty" class="hidden bg-white rounded-3xl p-12 text-center border border-black/5 shadow-card">
+      <h2 class="font-display font-bold text-2xl text-obsidian">Your bag is currently empty</h2>
+      <p class="mt-2 text-sm text-slate-500">Add retail t-shirts or wholesale bulk bundles to proceed to checkout.</p>
+      <div class="mt-6 flex justify-center gap-3">
+        <a href="shop.html" class="px-6 py-3 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-copper transition">Shop Catalog</a>
+        <a href="wholesale.html" class="px-6 py-3 rounded-full bg-stonebg border border-black/15 text-obsidian text-sm font-semibold hover:border-obsidian transition">Wholesale Calculator</a>
+      </div>
+    </div>
+
+    <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Left: Delivery & Payment -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/5 shadow-card">
+          <h2 class="font-display font-bold text-lg mb-4">1. Customer & Delivery Details</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Full Name / Company</label>
+              <input id="co-name" type="text" required placeholder="Kasun Jayawardena" class="w-full px-4 py-2.5 rounded-xl bg-stonebg border border-black/10 text-sm focus:outline-none focus:border-obsidian" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Mobile / WhatsApp</label>
+              <input id="co-phone" type="tel" required placeholder="077 450 8890" class="w-full px-4 py-2.5 rounded-xl bg-stonebg border border-black/10 text-sm focus:outline-none focus:border-obsidian" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold mb-1.5">Street Address</label>
+              <input id="co-address" type="text" required placeholder="No. 24, High Level Road, Nugegoda" class="w-full px-4 py-2.5 rounded-xl bg-stonebg border border-black/10 text-sm focus:outline-none focus:border-obsidian" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">City / Town</label>
+              <input id="co-city" type="text" required placeholder="Colombo / Kandy / Galle" class="w-full px-4 py-2.5 rounded-xl bg-stonebg border border-black/10 text-sm focus:outline-none focus:border-obsidian" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Delivery Zone</label>
+              <select id="co-zone" class="w-full px-4 py-2.5 rounded-xl bg-stonebg border border-black/10 text-sm focus:outline-none focus:border-obsidian">
+                <option value="colombo">Colombo & Suburbs (Rs. 350 • Same/Next Day)</option>
+                <option value="outstation">Islandwide Courier (Rs. 550 • 1–3 Days)</option>
+                <option value="pickup">Colombo 03 Showroom Pickup (Free)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/5 shadow-card">
+          <h2 class="font-display font-bold text-lg mb-4">2. Payment Method</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="p-4 rounded-2xl border border-black/15 cursor-pointer hover:border-obsidian has-[:checked]:border-copper has-[:checked]:bg-copper-light/40 transition">
+              <input type="radio" name="payment" value="Cash on Delivery (COD)" checked class="sr-only" />
+              <p class="font-display font-bold text-sm">Cash on Delivery</p>
+              <p class="text-[11px] text-slate-500 mt-1">Pay courier on arrival</p>
+            </label>
+            <label class="p-4 rounded-2xl border border-black/15 cursor-pointer hover:border-obsidian has-[:checked]:border-copper has-[:checked]:bg-copper-light/40 transition">
+              <input type="radio" name="payment" value="Bank Transfer / LANKAQR" class="sr-only" />
+              <p class="font-display font-bold text-sm">Bank / LANKAQR</p>
+              <p class="text-[11px] text-slate-500 mt-1">Instant slip upload</p>
+            </label>
+            <label class="p-4 rounded-2xl border border-black/15 cursor-pointer hover:border-obsidian has-[:checked]:border-copper has-[:checked]:bg-copper-light/40 transition">
+              <input type="radio" name="payment" value="Visa / Mastercard" class="sr-only" />
+              <p class="font-display font-bold text-sm">Card Payment</p>
+              <p class="text-[11px] text-slate-500 mt-1">Secure gateway link</p>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/5 shadow-soft sticky top-24">
+          <h2 class="font-display font-bold text-lg pb-4 border-b border-black/10">Order Summary</h2>
+          <div id="co-items" class="divide-y divide-black/5 max-h-80 overflow-y-auto"></div>
+
+          <!-- Promo Code -->
+          <div class="mt-5 pt-4 border-t border-black/10 flex gap-2">
+            <input id="co-promo" type="text" placeholder="Promo code (try PRIME10)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-stonebg border border-black/10 text-xs focus:outline-none focus:border-obsidian uppercase" />
+            <button type="button" id="co-apply-promo" class="px-4 py-2.5 rounded-xl bg-obsidian text-white text-xs font-semibold hover:bg-copper transition">Apply</button>
+          </div>
+
+          <!-- Totals -->
+          <div class="mt-5 space-y-2.5 text-sm border-t border-black/10 pt-4">
+            <div class="flex justify-between text-slate-600">
+              <span>Subtotal (<span id="co-total-qty">0</span> pcs)</span>
+              <span id="co-subtotal" class="font-semibold text-obsidian">Rs. 0</span>
+            </div>
+            <div id="co-promo-row" class="hidden flex justify-between text-emerald-700 font-medium">
+              <span>Promo Discount (PRIME10)</span>
+              <span id="co-discount">− Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Delivery Fee</span>
+              <span id="co-shipping" class="font-semibold text-obsidian">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-lg font-display font-bold text-obsidian pt-3 border-t border-black/10">
+              <span>Total Payable</span>
+              <span id="co-grand-total">Rs. 0</span>
+            </div>
+          </div>
+
+          <button type="submit" class="mt-6 w-full py-4 rounded-full bg-copper hover:bg-copper-dark text-white font-semibold text-sm shadow-lg transition">
+            Place Order Now
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Order Confirmation Modal -->
+    <div id="co-success-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold mb-4">✓</div>
+        <h3 class="font-display font-bold text-2xl text-obsidian">Order Confirmed!</h3>
+        <p class="mt-2 text-sm text-slate-600">Order Reference: <strong id="co-order-id" class="text-obsidian"></strong></p>
+        <p id="co-order-msg" class="mt-2 text-xs text-slate-500 leading-relaxed"></p>
+        <div class="mt-6 flex flex-col gap-2.5">
+          <a href="shop.html" class="py-3 rounded-full bg-obsidian text-white text-sm font-semibold hover:bg-copper transition">Back to Storefront</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-overlays"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('checkout-form');
+      const emptyBox = document.getElementById('checkout-empty');
+      const itemsWrap = document.getElementById('co-items');
+      const zoneSel = document.getElementById('co-zone');
+      const promoInp = document.getElementById('co-promo');
+      let promoActive = false;
+
+      function renderCheckout() {
+        const summary = window.PrimeWear.Cart.getCartSummary();
+        if (summary.items.length === 0) {
+          form.classList.add('hidden');
+          emptyBox.classList.remove('hidden');
+          return;
+        }
+        form.classList.remove('hidden');
+        emptyBox.classList.add('hidden');
+
+        itemsWrap.innerHTML = summary.items
+          .map((item) => {
+            const prod = window.PrimeWear.getProductById(item.productId);
+            const unit = window.PrimeWear.Cart.getItemUnitPrice(item);
+            return `
+              <div class="py-3 flex items-center gap-3">
+                <img src="${item.image || prod.image}" alt="${prod.shortName}" class="w-12 h-14 rounded-lg object-cover bg-cardbg" />
+                <div class="flex-1 min-w-0">
+                  <p class="font-display font-semibold text-xs text-obsidian truncate">${prod.shortName}</p>
+                  <p class="text-[11px] text-slate-500">${item.color} • ${item.mode === 'wholesale' ? 'Wholesale Lot' : 'Size ' + item.size} × ${item.qty}</p>
+                </div>
+                <span class="text-xs font-bold text-obsidian">${window.PrimeWear.formatLKR(unit * item.qty)}</span>
+              </div>
+            `;
+          })
+          .join('');
+
+        const discount = promoActive ? Math.round(summary.subtotal * 0.1) : 0;
+        const afterDiscount = summary.subtotal - discount;
+        let shipFee = 0;
+        if (zoneSel.value === 'colombo') shipFee = afterDiscount >= 15000 ? 0 : 350;
+        if (zoneSel.value === 'outstation') shipFee = afterDiscount >= 15000 ? 0 : 550;
+
+        document.getElementById('co-total-qty').textContent = summary.totalCount;
+        document.getElementById('co-subtotal').textContent = window.PrimeWear.formatLKR(summary.subtotal);
+        document.getElementById('co-promo-row').classList.toggle('hidden', !promoActive);
+        document.getElementById('co-discount').textContent = '− ' + window.PrimeWear.formatLKR(discount);
+        document.getElementById('co-shipping').textContent = shipFee === 0 ? 'FREE' : window.PrimeWear.formatLKR(shipFee);
+        document.getElementById('co-grand-total').textContent = window.PrimeWear.formatLKR(afterDiscount + shipFee);
+      }
+
+      document.getElementById('co-apply-promo').addEventListener('click', () => {
+        if ((promoInp.value || '').trim().toUpperCase() === 'PRIME10') {
+          promoActive = true;
+          window.PrimeWear.showToast('PRIME10 applied! 10% off your order.');
+          renderCheckout();
+        } else {
+          window.PrimeWear.showToast('Invalid promo code. Try PRIME10.', 'error');
+        }
+      });
+
+      zoneSel.addEventListener('change', renderCheckout);
+      window.addEventListener('pw:cartupdated', renderCheckout);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ref = 'PW-' + Math.floor(100000 + Math.random() * 900000);
+        const name = document.getElementById('co-name').value;
+        const pay = form.querySelector('input[name="payment"]:checked').value;
+        document.getElementById('co-order-id').textContent = ref;
+        document.getElementById('co-order-msg').textContent = `Thank you, ${name}! Your ${pay} order has been registered. Our Colombo dispatch desk will send tracking confirmation via WhatsApp shortly.`;
+        window.PrimeWear.Cart.clearCart();
+        document.getElementById('co-success-modal').classList.remove('hidden');
+      });
+
+      renderCheckout();
+    });
+  </script>
+</body>
+</html>
